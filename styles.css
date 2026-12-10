@@ -19,7 +19,7 @@ body {
   overflow-x: hidden;
 }
 
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 
 .ambient-background {
   position: fixed;
@@ -296,8 +296,42 @@ input {
 }
 
 input::placeholder { color: #aaa0a2; }
-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184, 138, 67, 0.12); }
-input.invalid { border-color: #b33a4d; }
+input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184, 138, 67, 0.12); }
+
+.name-field {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 8px;
+}
+.name-field select,
+.member-name-row select {
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--ink);
+  padding: 0 8px;
+  outline: none;
+}
+
+.phone-field {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 8px;
+}
+.phone-field input { min-width: 0; }
+.country-code {
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(255, 253, 248, 0.92);
+  color: var(--wine-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+input.invalid, select.invalid { border-color: #b33a4d; }
 
 .availability-field { margin: 20px 0 0; padding: 0; border: 0; }
 .availability-field legend { margin-bottom: 8px; }
@@ -334,6 +368,11 @@ input.invalid { border-color: #b33a4d; }
 .availability-choice.selected .choice-dot { background: var(--wine); border-color: var(--wine); }
 
 .attending-fields { margin-top: 16px; }
+.members-field { max-width: 220px; }
+.member-name-fields { display: grid; gap: 10px; margin-top: 14px; }
+.member-name-row { display: grid; grid-template-columns: 88px 1fr; gap: 8px; align-items: center; }
+.member-name-row label { color: var(--muted); font-size: 11px; }
+.member-name-row input { min-width: 0; }
 
 .form-message {
   min-height: 20px;

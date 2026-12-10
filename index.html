@@ -58,14 +58,25 @@
           <h2 id="form-title">Please enter your availability</h2>
 
           <div class="field-grid">
-            <label class="field">
+            <div class="field">
               <span>Name <em>*</em></span>
-              <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Your full name" />
-            </label>
+              <div class="name-field">
+                <select id="salutation" name="salutation" aria-label="Name salutation">
+                  <option value="">-</option>
+                  <option value="Mr.">Mr.</option>
+                  <option value="Mrs.">Mrs.</option>
+                  <option value="Ms.">Ms.</option>
+                </select>
+                <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Your full name" />
+              </div>
+            </div>
 
             <label class="field">
               <span>Mobile number <em>*</em></span>
-              <input id="number" name="number" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="Your phone number" />
+              <div class="phone-field">
+                <span class="country-code">+91</span>
+                <input id="number" name="number" type="tel" inputmode="numeric" autocomplete="tel-national" required minlength="10" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit number" />
+              </div>
             </label>
           </div>
 
@@ -83,17 +94,11 @@
           </fieldset>
 
           <div id="attending-fields" class="attending-fields" hidden>
-            <div class="field-grid">
-              <label class="field">
-                <span>Number of members <em>*</em></span>
-                <input id="members" name="members" type="number" min="1" max="20" placeholder="e.g. 4" />
-              </label>
-
-              <label class="field">
-                <span>Family members' names <em>*</em></span>
-                <input id="familyNames" name="familyNames" type="text" maxlength="300" placeholder="Names separated by commas" />
-              </label>
-            </div>
+            <label class="field members-field">
+              <span>Number of members <em>*</em></span>
+              <input id="members" name="members" type="number" min="1" max="20" placeholder="e.g. 4" />
+            </label>
+            <div id="member-name-fields" class="member-name-fields" aria-live="polite"></div>
           </div>
 
           <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
