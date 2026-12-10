@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5b1f2d" />
+  <title>Sourabh &amp; Yashi | Wedding RSVP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-background" aria-hidden="true"></div>
+  <div class="petal-field" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <main class="page-shell">
+    <div class="photo-panel" aria-label="Wedding couple">
+      <div class="portrait-frame">
+        <img src="p1.jpeg" alt="Sourabh and Yashi at their wedding celebration" />
+        <div class="portrait-caption">
+          <span>Together, with love</span>
+          <strong>Sourabh <i>&amp;</i> Yashi</strong>
+        </div>
+      </div>
+      <div class="photo-date" aria-label="Wedding dates: 27th and 28th April 2027">
+        <span>April</span>
+        <strong>27–28</strong>
+        <span>2027</span>
+      </div>
+      <div class="memory-strip" aria-label="Wedding photo memories">
+        <img src="phot.jpeg" alt="Sourabh and Yashi wedding portrait" />
+        <img src="p2.jpeg" alt="Wedding hands and celebration attire" />
+      </div>
+    </div>
+
+    <section class="form-panel" aria-labelledby="form-title">
+      <div class="form-wrap">
+        <header class="invitation-heading">
+          <p class="eyebrow">Wedding Celebration</p>
+          <h1>Sourabh &amp; Yashi</h1>
+          <div class="ornament"><span></span><b>♥</b><span></span></div>
+          <p class="intro">
+            With joyful hearts, we invite you to share in our celebration.
+            Please let us know whether you will be joining us.
+          </p>
+          <a class="venue-link" href="https://share.google/VxtNAau9itbhXw8uE" target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">⌖</span>
+            <span>View venue on Google Maps</span>
+            <b aria-hidden="true">↗</b>
+          </a>
+        </header>
+
+        <form id="rsvp-form" novalidate>
+          <h2 id="form-title">Please enter your availability</h2>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Name <em>*</em></span>
+              <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Your full name" />
+            </label>
+
+            <label class="field">
+              <span>Mobile number <em>*</em></span>
+              <input id="number" name="number" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="Your phone number" />
+            </label>
+          </div>
+
+          <fieldset class="availability-field">
+            <legend>Availability <em>*</em></legend>
+            <div class="toggle-row">
+              <button class="availability-choice" type="button" role="radio" aria-checked="false" data-value="Yes">
+                <span class="choice-dot"></span> Yes, we will attend
+              </button>
+              <button class="availability-choice" type="button" role="radio" aria-checked="false" data-value="No">
+                <span class="choice-dot"></span> No, with regret
+              </button>
+            </div>
+            <input id="availability" name="availability" type="hidden" required />
+          </fieldset>
+
+          <div id="attending-fields" class="attending-fields" hidden>
+            <div class="field-grid">
+              <label class="field">
+                <span>Number of members <em>*</em></span>
+                <input id="members" name="members" type="number" min="1" max="20" placeholder="e.g. 4" />
+              </label>
+
+              <label class="field">
+                <span>Family members' names <em>*</em></span>
+                <input id="familyNames" name="familyNames" type="text" maxlength="300" placeholder="Names separated by commas" />
+              </label>
+            </div>
+          </div>
+
+          <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
+
+          <button id="submit-button" class="submit-button" type="submit">
+            <span>Send RSVP</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div id="success-view" class="success-view" hidden>
+          <div class="success-seal">✓</div>
+          <p class="eyebrow">Response received</p>
+          <h2>Thank you for letting us know</h2>
+          <p id="success-copy">We are delighted to celebrate this special moment with you. More details on the event will be uploaded soon.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
